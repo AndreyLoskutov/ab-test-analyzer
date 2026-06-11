@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.10
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      - name: Cache pip dependencies
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: ${{ runner.os }}-pip-${{ hashFiles('requirements.txt', 'pyproject.toml') }}
+          restore-keys: |
+            ${{ runner.os }}-pip-
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+
+      - name: Compile Python files
+        run: python -m compileall src app tests app.py
+
+      - name: Run tests
+        run: python -m pytest
+
+      - name: Execute analysis notebook
+        run: |
+          python -m nbconvert \
+            --to notebook \
+            --execute notebooks/01_abtest_landing_page_analysis.ipynb \
+            --ExecutePreprocessor.timeout=180 \
+            --output 01_abtest_landing_page_analysis.executed.ipynb \
+            --output-dir "$RUNNER_TEMP"
+
+      - name: Lint with ruff
+        run: python -m ruff check .

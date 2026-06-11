@@ -1,0 +1,97 @@
+# Byte-compiled / optimized
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.python-version
+
+# Distribution / packaging
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+*.egg-info/
+*.egg
+
+# Virtual envs
+.venv/
+venv/
+env/
+ENV/
+.conda/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# Notebooks - keep notebooks/ folder, ignore checkpoints inside
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+.envrc
+*.key
+*.pem
+secrets/
+
+# Data & large files (use Git LFS or download script)
+*.csv
+*.tsv
+*.parquet
+*.feather
+*.h5
+*.hdf5
+*.pkl
+*.joblib
+*.bin
+*.pt
+*.onnx
+*.gguf
+data/processed/
+data/external/
+
+# Allow the demo dataset - small, non-proprietary, publicly available
+!data/raw/abtest.csv
+
+# Archive / deprecated files (kept for reference, not part of active project)
+_ARCHIVE_*
+_DEPRECATED_*
+_TO_DELETE_*
+archive/generated_caches/
+AUDIT_REPORT.md
+
+# Models
+models/*.joblib
+models/*.pkl
+models/*.h5
+!models/.gitkeep
+
+# Logs
+logs/
+*.log
+mlruns/
+
+# Test / lint / coverage caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# OS
+Thumbs.db
+
+# Streamlit
+.streamlit/secrets.toml

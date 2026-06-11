@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ab-test-analyzer"
+version = "0.1.0"
+description = "End-to-end A/B test analysis for a landing page redesign"
+authors = [
+    {name = "Andrey Loskutov", email = "andreyvloskutov@gmail.com"}
+]
+license = {text = "MIT"}
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24,<2.0",
+    "pandas>=2.0,<3.0",
+    "scipy>=1.11,<2.0",
+    "statsmodels>=0.14,<0.15",
+    "matplotlib>=3.7,<4.0",
+    "seaborn>=0.13,<0.14",
+    "streamlit>=1.30,<2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0,<9.0",
+    "ruff>=0.4,<1.0",
+    "notebook>=7.0,<8.0",
+    "nbconvert>=7.16,<8.0",
+    "ipykernel>=6.0,<7.0",
+]
+
+[tool.setuptools]
+packages = ["app", "src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+extend-exclude = ["notebooks/*.ipynb", "archive/**", "build/**"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"app/streamlit_app.py" = ["E402"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --tb=short"

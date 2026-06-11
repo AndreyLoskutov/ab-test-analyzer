@@ -1,0 +1,19 @@
+{
+  "project_type": "statistics_experimentation",
+  "model_required": false,
+  "model_artifact": null,
+  "app_framework": "Streamlit",
+  "app_entry_point": "app/streamlit_app.py",
+  "launch_command": "python -m streamlit run app/streamlit_app.py",
+  "startup_behavior": "Loads tabular A/B test data from data/raw/abtest.csv or an uploaded CSV; does not train or load a predictive model.",
+  "cached_resources": [
+    "CSV data loading via Streamlit cache_data"
+  ],
+  "primary_methods": [
+    "Welch two-sample t-test",
+    "Two-proportion z-test",
+    "Bayesian beta-binomial conversion check",
+    "Power analysis"
+  ],
+  "last_updated": "2026-05-29"
+}
